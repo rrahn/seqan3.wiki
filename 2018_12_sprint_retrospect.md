@@ -89,11 +89,25 @@ class my_derived_class : public seqan3::detail::invoke_deferred_crtp_base<deferr
 int main()
 {
     using deferred_crtp_t = seqan3::detail::deferred_crtp_base<my_base_class, my_traits>;
-
+    using my_type = my_derived_class<deferred_crtp_t>;
 }
 ```
 
+ * Will be used in the alignment configuration to define traits to specialize algorithm policies
 
+### The alignment configuration.
+ * Before the alignment is computed the algorithm is configured based on the configurations given by the user.
+ * The configured alignment is type erased in `std::function<result_t(seq1_t &&, seq2_t &&)>`. 
+ * Allows to use runtime parameters in the configuration process.
+ * The returned function caches data like the alignment matrix automaitcally
+ * We can offer a pure configuration method, that returns the function object and the user can integrate it into his/hers own code without using `align_pairwise` function.
 
+### The alignment policies
+ * Logically separated units that only focus on one task
+    * dynamic_programming_matrix_policy
+    * affine_gap_init_policy
+    * affine_gap_policy
+
+ 
 
  
