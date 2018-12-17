@@ -59,6 +59,8 @@ int main()
 }
 ```
 
+Fixed the is_type_specialisation_of unary trait to work with constrainted types 
+
 ### 2. Implement affine kernel
 
  * The alignment algorithm is now a function object instead of free functions
